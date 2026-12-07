@@ -16,7 +16,6 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 find_package(PkgConfig REQUIRED)
 
 pkg_check_modules(CURL REQUIRED IMPORTED_TARGET libcurl)
-pkg_check_modules(VMIME REQUIRED IMPORTED_TARGET vmime)
 
 add_executable(email-client
     src/main.cpp
@@ -47,5 +46,4 @@ target_include_directories(email-client
 target_link_libraries(email-client
     PRIVATE
         PkgConfig::CURL
-        PkgConfig::VMIME
 )
