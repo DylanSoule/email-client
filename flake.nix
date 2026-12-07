@@ -24,6 +24,8 @@
 	# Libraries
         curl
         gmime3
+	glib
+	sysprof
 	boost
       ];
     };
