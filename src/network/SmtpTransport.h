@@ -21,5 +21,6 @@ public:
 
     virtual SmtpResult prepare(
         const SmtpData& message, 
-        EmailAccount& account) = 0;
+        EmailAccount& account
+    ) = 0;
 };
