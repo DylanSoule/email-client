@@ -16,6 +16,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 find_package(PkgConfig REQUIRED)
 
 pkg_check_modules(CURL REQUIRED IMPORTED_TARGET libcurl)
+pkg_check_modules(GMIME REQUIRED IMPORTED_TARGET gmime-3.0)
+pkg_check_modules(GOBJECT REQUIRED IMPORTED_TARGET gobject-2.0)
 
 add_executable(email-client
     src/main.cpp
@@ -33,6 +35,12 @@ add_executable(email-client
     src/email/EmailMessage.h
     src/email/EmailMessage.cpp
 
+    src/mime/GObjectPtr.h
+    src/mime/MimeBuild.h
+    src/mime/MimeBuild.cpp
+    src/mime/MimeParse.h
+    src/mime/MimeParse.cpp
+
     src/network/SmtpTransport.h
     src/network/CurlSmtpTransport.cpp
     src/network/CurlSmtpTransport.h
@@ -46,4 +54,6 @@ target_include_directories(email-client
 target_link_libraries(email-client
     PRIVATE
         PkgConfig::CURL
+        PkgConfig::GMIME
+        PkgConfig::GOBJECT
 )
