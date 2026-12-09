@@ -1,4 +1,9 @@
 #include <iostream>
+#include <vector>
+#include <algorithm>
+#include <cctype>
+#include <string>
+#include <boost/algorithm/string/join.hpp>
 
 #include "email/EmailAccount.h"
 #include "email/EmailAddress.h"
@@ -20,69 +25,121 @@ int main() {
     std::string email;
     std::getline(std::cin, email);
     
-    std::cout << "Enter your name\n";
+    std::cout << "\nEnter your name\n";
     std::string name;
     std::getline(std::cin, name);
 
-    std::cout << "Enter app password\n";
+    std::cout << "\nEnter app password\n";
     std::string appPsswd;
     std::getline(std::cin, appPsswd);
 
-    std::cout << "Enter smtp server(eg smtp.mail.me.com for apple)\n";
+    std::cout << "\nEnter smtp server(eg smtp.mail.me.com for apple)\n";
     std::string smtpServer;
     std::getline(std::cin, smtpServer);
 
-    std::cout << "Enter smtp server port(eg icloud port is 587 for tls)\n";
+    std::cout << "\nEnter smtp server port(eg icloud port is 587 for tls)\n";
     std::string smtpPort;
     std::getline(std::cin, smtpPort);
+    u_int16_t smtpPortI = std::stoi(smtpPort);
 
-    EmailAccount dylan = {
+    std::vector<EmailAddress> to;
+    std::vector<EmailAddress> cc;
+    std::vector<EmailAddress> bcc;
+
+    int iter = 1;
+    bool another_recipient = false;
+
+    do {
+        another_recipient = false;
+        EmailAddress addr;
+        std::cout << "\n\nWho would you like to send an email too?(email address)\n";
+        std::string email;
+        std::getline(std::cin, email);
+        addr.address = email;
+
+        std::cout << "\nWhat is their name? If you do not know press enter\n";
+        std::string name;
+        std::getline(std::cin, name);
+        if (!name.empty()) {
+            addr.name = name;
+        }
+
+        std::cout << "\nIs this person a normal recipient(1), cc(2), or bcc(3)\n(1,2,3) ";
+        std::string eType;
+        std::getline(std::cin, eType);
+        if (eType == "1") {
+            to.push_back(addr);
+        } else if (eType == "2") {
+            cc.push_back(addr);
+        } else if (eType == "3") {
+            bcc.push_back(addr);
+        } else {
+            std::cout << "\nEnsure you just entered 1, 2, or 3\n";
+            another_recipient = true;
+            continue;
+        }
+
+        std::cout << "\nDo you want to add another recipient?(y, n)\n";
+        std::string repeat;
+        std::getline(std::cin, repeat);
+        std::transform(repeat.begin(), repeat.end(), repeat.begin(),
+               [](unsigned char c) { return std::tolower(c); });
+        if (repeat == "y") {
+            another_recipient = true;
+        }
+
+    } while (another_recipient);
+
+    std::cout << "\n\nPlease type your subject line\n";
+    std::string subject;
+    std::getline(std::cin, subject);
+
+
+    std::cout << "\nNow type out your message, in order to end the message type 'QUIT' and press enter"
+    << "\nQUIT will not be included in your email\n\n";
+    std::string line;
+    std::vector<std::string> mContents;
+    while (std::getline(std::cin, line)) {
+        if (line == "QUIT") 
+            break;
+        mContents.push_back(line);
+    }
+    std::string mFull = boost::algorithm::join(mContents, "\n");
+
+    EmailAccount user = {
         .id = "1",
-        .emailAddress = "dylan.soule@icloud.com",
-        .name = "Dylan Soule",
-        .username = "dylan.soule@icloud.com",
+        .emailAddress = email,
+        .name = name,
+        .username = email,
         .password = appPsswd,
         .loginMethod = EmailAccount::LoginMethod::simple,
-        .smtpServer = "smtp.mail.me.com",
-        .smtpPort = 587
+        .smtpServer = smtpServer,
+        .smtpPort = smtpPortI
     };
 
-    // EmailAddress sendAddr1 = {
-    //     .name = "Dylan Soule",
-    //     .address = "dylan.soule@icloud.com"
-    // };
-    // EmailAddress sendAddr2 = {
-    //     .name = "Dylan Soule",
-    //     .address = "2141247@gmail.com"
-    // };
-    // EmailAddress sendAddr3 = {
-    //     .name = "Owen Van Westenburg",
-    //     .address = "owenvanwestenburg@gmail.com"
-    // };
-    // EmailAddress sendAddr4 = {
-    //     .name = "Lucca Townsend",
-    //     .address = "luccatownsend@icloud.com"
-    // };
-    // EmailAddress sendAddr5 = {
-    //     .name = "Brennon Hill",
-    //     .address = "brennon.hill@gmail.com"
-    // };
+    // std::cout << email << "\n"
+    // << name << "\n"
+    // << appPsswd << "\n"
+    // << smtpServer << "\n"
+    // << smtpPortI << "\n\n";
 
-    // EmailMessage message = constructMessage(
-    //     1,
-    //     dylan,
-    //     EmailMessage::State::sent,
-    //     std::nullopt,
-    //     std::vector<EmailAddress>{sendAddr3, sendAddr4},
-    //     std::vector<EmailAddress>{sendAddr1},
-    //     std::vector<EmailAddress>{sendAddr4},
-    //     "Test message 1",
-    //     "Do you know the unladen speed of a swallow"
-    // );
+    EmailMessage message = constructMessage(
+        1,
+        user,
+        EmailMessage::State::sent,
+        std::nullopt,
+        to,
+        cc,
+        bcc,
+        subject,
+        mFull
+    );
+
+    // std::cout << subject << "\n\n" << mFull << "\n\n";
 
     CurlSmtpTransport transport(multiIface);
 
-    SmtpClient client(dylan, transport);
+    SmtpClient client(user, transport);
 
     return 0;
 }
