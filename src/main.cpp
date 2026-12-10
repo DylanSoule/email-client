@@ -15,6 +15,9 @@
 #include "network/CurlMulti.h"
 #include "network/CurlSmtpTransport.h"
 
+/*
+Runs the interactive command-line flow for composing and sending an email.
+*/
 int main() {
     CurlGlobal globalIface;
     CurlMulti multiIface;
@@ -99,6 +102,9 @@ int main() {
     << "\nQUIT will not be included in your email\n\n";
     std::string line;
     std::vector<std::string> mContents;
+    /*
+    Collect message lines until the user enters the terminator; do not include it in the body.
+    */
     while (std::getline(std::cin, line)) {
         if (line == "QUIT") 
             break;
@@ -137,9 +143,22 @@ int main() {
 
     // std::cout << subject << "\n\n" << mFull << "\n\n";
 
+    // std::cout << message.messageId << "\n";
+
     CurlSmtpTransport transport(multiIface);
 
     SmtpClient client(user, transport);
+
+    SmtpData send_data = client.buildMessage(message);
+
+    SmtpResult res = client.send(send_data, user);
+
+    CURLcode final_res = multiIface.perform();
+
+    if (!final_res == CURLM_OK) {
+        std::cout << "libcurl error";
+        return 1;
+    }
 
     return 0;
 }
