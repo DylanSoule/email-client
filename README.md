@@ -163,6 +163,131 @@ You are then able to run the program
 ./build/email-client
 ```
 
+Here is an example use of the program:
+```text
+[dylans@dylans-pc:~/Projects/email-client]$ ./build/email-client 
+Enter your email below
+    Please first ensure email has simple password authentication
+    Some will allow you to generate an app password instead to use
+dylan.soule@icloud.com
+
+Enter your name
+Dylan Soule
+
+Enter app password
+xxxx-xxxx-xxxx-xxxx
+
+Enter smtp server(eg smtp.mail.me.com for apple)
+smtp.mail.me.com
+
+Enter smtp server port(eg icloud port is 587 for tls)
+587
+
+
+Who would you like to send an email too?(email address)
+dylan.soule@icloud.com
+
+What is their name? If you do not know press enter
+Dylan Soule
+
+Is this person a normal recipient(1), cc(2), or bcc(3)
+(1,2,3) 1
+
+Do you want to add another recipient?(y, n)
+y
+
+
+Who would you like to send an email too?(email address)
+2141247@jeffcoschools.us
+
+What is their name? If you do not know press enter
+Dylan Soule
+
+Is this person a normal recipient(1), cc(2), or bcc(3)
+(1,2,3) 2
+
+Do you want to add another recipient?(y, n)
+n
+
+
+Please type your subject line
+Test Message
+
+Now type out your message, in order to end the message type 'QUIT' and press enter
+QUIT will not be included in your email
+
+Hello Test Message Receivers,
+
+This email was sent over c++
+
+Thank You
+QUIT 
+* Host smtp.mail.me.com:587 was resolved.
+* IPv6: (none)
+* IPv4: 17.156.192.29
+*   Trying 17.156.192.29:587...
+* Established connection to smtp.mail.me.com (17.156.192.29 port 587) from 192.168.50.233 port 57708 
+< 220 iCloud SMTP - outbound.pv.icloud.com 3.10.5 (2646B-c394fe5d041e-c394fe5d041e)
+> EHLO dylans-pc
+< 250-outbound.pv.icloud.com
+< 250-PIPELINING
+< 250-SIZE 28319744
+< 250-ETRN
+< 250-STARTTLS
+< 250-ENHANCEDSTATUSCODES
+< 250-8BITMIME
+< 250-DSN
+< 250-SMTPUTF8
+< 250 CHUNKING
+> STARTTLS
+< 220 2.0.0 Ready to start TLS
+* SSL Trust Anchors:
+*   OpenSSL default paths (fallback)
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / x25519 / RSASSA-PSS
+* Server certificate:
+*   subject: C=US; ST=California; O=Apple Inc.; CN=smtp.mail.me.com
+*   start date: Oct 15 00:42:24 2026 GMT
+*   expire date: Jan  7 19:39:34 2027 GMT
+*   issuer: CN=Apple Public Server RSA CA 11 - G1; O=Apple Inc.; ST=California; C=US
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha384WithRSAEncryption
+*   Certificate level 2: Public key type RSA (4096/152 Bits/secBits), signed using sha384WithRSAEncryption
+*   subjectAltName: "smtp.mail.me.com" matches cert's "smtp.mail.me.com"
+* OpenSSL verify result: 0
+* SSL certificate verified via OpenSSL.
+* Established connection to smtp.mail.me.com (17.156.192.29 port 587) from 192.168.50.233 port 57708 
+> EHLO dylans-pc
+< 250-outbound.pv.icloud.com
+< 250-PIPELINING
+< 250-SIZE 28319744
+< 250-ETRN
+< 250-AUTH LOGIN PLAIN ATOKEN ATOKEN2 WSTOKEN WETOKEN XOAUTH2
+< 250-ENHANCEDSTATUSCODES
+< 250-8BITMIME
+< 250-DSN
+< 250-SMTPUTF8
+< 250 CHUNKING
+> AUTH PLAIN
+< 334
+> AGR5bGFuLnNvdWxlQGljbG91ZC5jb20AeXRmcS1nZWRiLWV2b3YtZ2dpbw==
+< 235 2.7.0 Authentication successful
+> MAIL FROM:<dylan.soule@icloud.com>
+< 250 2.1.0 Ok
+> RCPT TO:<dylan.soule@icloud.com>
+< 250 2.1.5 Ok
+> RCPT TO:<2141247@jeffcoschools.us>
+< 250 2.1.5 Ok
+> DATA
+< 354 End data with <CR><LF>.<CR><LF>
+* upload completely sent off: 331 bytes
+< 250 2.0.0 Ok: queued as 560731800121
+* Connection #0 to host smtp.mail.me.com:587 left intact
+```
+
+And then this email gets sent to the mailboxes described
+
+![Image of Email Being Recieved](./assets/test-email-example.png)
+
 ## Research and References
 To begin learning c++ at the beginning of my project I used [this tutorial](https://www.w3schools.com/cpp/)
 
