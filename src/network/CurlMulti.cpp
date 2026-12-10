@@ -118,6 +118,9 @@ void CurlMulti::collectCompletedTransfers() {
     int messagesInQueue = 0;
     CURLMsg* message = nullptr;
 
+    /*
+    Match each completed libcurl handle to its transaction, save its result, and release it.
+    */
     while ((message = curl_multi_info_read(multi_, &messagesInQueue)) != nullptr) {
         if (message->msg != CURLMSG_DONE) {
             continue;

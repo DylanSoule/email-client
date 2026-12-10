@@ -14,11 +14,17 @@ RAII class to initialize and cleanup curl multi interface
 */
 class CurlMulti {
     public:
+        /*
+        Holds the message buffer and byte offset used by libcurl's upload callback.
+        */
         struct Payload {
             std::string message;
             size_t bytesRead = 0;
         };
 
+        /*
+        Owns the libcurl handle, recipient list, and payload for one active transfer.
+        */
         struct Transaction {
             std::uint64_t id = 0;
             CURL* easyHandle = nullptr;
@@ -51,10 +57,19 @@ class CurlMulti {
 
         void removeHandle(CURL* easy_handle);
 
+        /*
+        Takes ownership of a transaction and returns its id for later result retrieval.
+        */
         std::uint64_t addTransaction(std::unique_ptr<Transaction> transaction);
 
+        /*
+        Drives active transfers until completion or a multi-interface error.
+        */
         CURLcode perform(int timeoutMs = 1000);
 
+        /*
+        Returns and removes a completed transfer result, if one is available.
+        */
         std::optional<TransferResult> takeResult(std::uint64_t id);
 
         size_t activeCount() const;

@@ -33,6 +33,8 @@ std::string SmtpClient::receiverList(const std::vector<EmailAddress>& tempMessag
 SmtpData SmtpClient::buildMessage(const EmailMessage& message) {
     SmtpData temp;
 
+    temp.messageId = message.messageId;
+
     temp.username = account_.username;
     temp.password = account_.password;
 
@@ -68,6 +70,8 @@ SmtpResult SmtpClient::send(SmtpData& data, EmailAccount& account) {
     if (!res.success) {
         throw std::runtime_error("Failed to send data");
     }
+
+
 
     return res;
 }

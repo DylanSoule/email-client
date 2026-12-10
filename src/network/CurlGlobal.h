@@ -1,9 +1,9 @@
 #pragma once
 
+/*
+RAII wrapper for initializing and cleaning up libcurl's global state.
+*/
 class CurlGlobal {
-    /*
-    RAII class that takes care of setting up and destruction curl global on program init and destruction
-    */
     public:
         CurlGlobal();
 

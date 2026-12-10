@@ -8,13 +8,15 @@
 #include "CurlMulti.h"
 
 /*
-Derived from SmtpTransport class
-Build for interfacing with libcurl for smtp
+Implements SMTP message delivery through libcurl using a shared multi interface.
 */
 class CurlSmtpTransport : public SmtpTransport {
     public:
         CurlSmtpTransport(CurlMulti& multi);
 
+        /*
+        Configures and runs a libcurl transfer for the supplied SMTP message.
+        */
         SmtpResult prepare (
             const SmtpData& message, 
             EmailAccount& account) override;

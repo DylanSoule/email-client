@@ -72,6 +72,9 @@ SmtpResult CurlSmtpTransport::prepare (
     curl_easy_setopt(transaction->easyHandle, CURLOPT_UPLOAD, 1L);
     curl_easy_setopt(transaction->easyHandle, CURLOPT_VERBOSE, 1L);
 
+    /*
+    Keep the payload and recipient list alive in CurlMulti for the duration of the transfer.
+    */
     const std::uint64_t transferId = multi_.addTransaction(std::move(transaction));
 
     const CURLcode performCode = multi_.perform();

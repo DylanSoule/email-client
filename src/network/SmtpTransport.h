@@ -14,7 +14,9 @@ struct SmtpResult {
     std::string error;
 };
 
-
+/*
+Interface for delivering a prepared SMTP message through a transport implementation.
+*/
 class SmtpTransport {
 public:
     virtual ~SmtpTransport() = default;
